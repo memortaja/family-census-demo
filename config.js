@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   colors: { dark: '#2b1419', primary: '#7a2232', accent: '#b9707c' },
   fileSlug: 'family',                            // بداية أسماء ملفات Excel المنزّلة
   // رابط خادم Google Apps Script (Web App) — يُلصق بعد النشر
-  apiUrl: 'PASTE_WEB_APP_URL_HERE',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbx_iVrURZ3sVaDsJf8Vnq9KhEMHiN0DzNrjiXKA2sv_SwqViIwhD4vtvDdaqQe05l9s8A/exec',
   developer: 'م. محمود إيهاب مرتجى',
   whatsapp: '+970595019094',
 
