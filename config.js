@@ -12,12 +12,16 @@ window.SITE_CONFIG = {
   fileSlug: 'family',                            // بداية أسماء ملفات Excel المنزّلة
   // رابط خادم Google Apps Script (Web App) — يُلصق بعد النشر
   apiUrl: 'https://script.google.com/macros/s/AKfycbx_iVrURZ3sVaDsJf8Vnq9KhEMHiN0DzNrjiXKA2sv_SwqViIwhD4vtvDdaqQe05l9s8A/exec',
-  developer: 'م. محمود إيهاب مرتجى',
+  // التوقيع أسفل كل صفحة
+  developer: 'محمود إيهاب مرتجى',
+  developerTitle: 'مطوّر أنظمة | منفّذ نظام عائلة مرتجى',
   whatsapp: '+970595019094',
 
   // ===== النسخة التجريبية فقط (احذف هذا القسم كاملاً في النسخة الحقيقية) =====
   demo: {
     banner: 'نسخة تجريبية - البيانات وهمية',
+    // سطر تعريفي صغير في صفحة الدخول
+    proof: 'هذا النظام مُطبّق فعلياً لدى لجنة عائلة مرتجى في غزة',
     admin: { user: 'lajna', pass: 'demo2026' },
     accounts: [
       { role: "رب أسرة", id: '900000258', year: '1948', desc: "يعدّل لزوجته وبناته وأبنائه غير المتزوجين، ويضيف فرداً ناقصاً" },
