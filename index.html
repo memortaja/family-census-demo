@@ -179,6 +179,7 @@ body.demo{padding-top:36px}
     <button id="loginBtn" onclick="login()">تسجيل الدخول</button>
     <div class="err" id="err"></div>
     <button class="link" onclick="show('adminLogin')">دخول أعضاء اللجنة</button>
+    <div class="hint hidden" id="proofLine" style="text-align:center;margin-top:6px"></div>
   </div>
 
   <div id="demoBox" class="card hidden">
@@ -315,7 +316,7 @@ body.demo{padding-top:36px}
 
 <div id="loader" class="hidden"><div class="ld"><span class="spin big"></span><div>جاري تحميل البيانات…</div></div></div>
 
-<footer><div class="line"></div>تنفيذ: <b id="devName"></b><div id="devContact"></div></footer>
+<footer><div class="line"></div><b id="devName"></b><div id="devTitle"></div><div id="devContact"></div></footer>
 
 <script>
 let token=null, adminToken=null, V=null;
@@ -329,10 +330,11 @@ const show=(...ids)=>{["login","view","adminLogin","admin","note"].forEach(x=>$(
   $("logoImg").src=CFG.logo;$("logoImg").alt=CFG.familyName;$("logoImg").className=CFG.showFamilyName?"emb":"";
   $("famName").textContent=CFG.familyName;$("famName").classList.toggle("hidden",!CFG.showFamilyName);
   $("sysTitle").textContent=CFG.systemTitle;$("sysSub").textContent=CFG.subtitle;
-  $("devName").textContent=CFG.developer;
+  $("devName").textContent=CFG.developer;$("devTitle").textContent=CFG.developerTitle||"";
   if(CFG.whatsapp){const n=CFG.whatsapp.replace(/[^\d]/g,"");
-    $("devContact").innerHTML='للتواصل عبر واتساب: <a href="https://wa.me/'+n+'" target="_blank" rel="noopener" dir="ltr">'+esc(CFG.whatsapp)+'</a>';}
+    $("devContact").innerHTML='للتواصل: <a href="https://wa.me/'+n+'" target="_blank" rel="noopener" dir="ltr">'+esc(CFG.whatsapp)+'</a>';}
   if(DEMO){
+    if(DEMO.proof){$("proofLine").textContent=DEMO.proof;$("proofLine").classList.remove("hidden");}
     document.body.classList.add("demo");$("demoBar").textContent=DEMO.banner;$("demoBar").classList.remove("hidden");
     $("demoAcc").innerHTML=DEMO.accounts.map(a=>`<tr><td><b>${esc(a.role)}</b><small>${esc(a.desc)}</small></td><td class="num">${esc(a.id)}<br>${esc(a.year)}</td></tr>`).join("");
     const adm=`<b>عضو لجنة:</b> اسم المستخدم <b dir="ltr">${esc(DEMO.admin.user)}</b> — كلمة المرور <b dir="ltr">${esc(DEMO.admin.pass)}</b> <span class="hint">(من «دخول أعضاء اللجنة»)</span>`;
